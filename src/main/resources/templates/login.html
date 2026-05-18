@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login — Pertemuan11</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=DM+Serif+Display&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f5f4f0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            width: 100%;
+            max-width: 400px;
+            border: 1px solid #e8e6e1;
+        }
+
+        .brand {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.6rem;
+            color: #1a1a1a;
+            margin-bottom: 0.25rem;
+        }
+
+        .subtitle {
+            font-size: 0.875rem;
+            color: #888;
+            margin-bottom: 2rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            color: #555;
+            margin-bottom: 0.4rem;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 0.7rem 0.9rem;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 0.9375rem;
+            font-family: 'DM Sans', sans-serif;
+            color: #1a1a1a;
+            background: #fafaf8;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            outline: none;
+            margin-bottom: 1rem;
+        }
+
+        input:focus {
+            border-color: #4a6cf7;
+            box-shadow: 0 0 0 3px rgba(74, 108, 247, 0.12);
+            background: #fff;
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            padding: 0.75rem;
+            background: #1a1a1a;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.9375rem;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            margin-top: 0.25rem;
+        }
+
+        button[type="submit"]:hover { background: #333; }
+        button[type="submit"]:active { transform: scale(0.98); }
+
+        .footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.875rem;
+            color: #888;
+        }
+
+        .footer a {
+            color: #4a6cf7;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .footer a:hover { text-decoration: underline; }
+
+        .divider {
+            border: none;
+            border-top: 1px solid #eee;
+            margin: 1.5rem 0;
+        }
+
+        .error-msg {
+            background: #fff5f5;
+            border: 1px solid #f5c6c6;
+            color: #e04040;
+            border-radius: 10px;
+            padding: 0.6rem 0.9rem;
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <p class="brand">Selamat datang 👋</p>
+    <p class="subtitle">Masuk untuk melanjutkan</p>
+
+    <div class="error-msg" th:if="${param.error}">
+        Username atau password salah. Coba lagi.
+    </div>
+
+    <form th:action="@{/login}" method="post">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" placeholder="Masukkan username">
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Masukkan password">
+
+        <button type="submit">Masuk</button>
+    </form>
+
+    <hr class="divider">
+
+    <div class="footer">
+        Belum punya akun?
+        <a th:href="@{/register}">Daftar di sini</a>
+    </div>
+</div>
+</body>
+</html>
