@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home — Pertemuan11</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=DM+Serif+Display&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f5f4f0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            width: 100%;
+            max-width: 420px;
+            border: 1px solid #e8e6e1;
+        }
+
+        .avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: #eeedf9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.4rem;
+            color: #4a6cf7;
+            margin-bottom: 1.25rem;
+        }
+
+        .greeting {
+            font-size: 0.875rem;
+            color: #aaa;
+            margin-bottom: 0.15rem;
+        }
+
+        .username {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.75rem;
+            color: #1a1a1a;
+            margin-bottom: 1.75rem;
+        }
+
+        .divider {
+            border: none;
+            border-top: 1px solid #eee;
+            margin: 1.5rem 0;
+        }
+
+        .section-label {
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #bbb;
+            margin-bottom: 1rem;
+        }
+
+        .info-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 0.9rem;
+        }
+
+        .info-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: #f5f4f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 0.875rem;
+        }
+
+        .info-label {
+            font-size: 0.8rem;
+            color: #aaa;
+            margin-bottom: 0.1rem;
+        }
+
+        .info-value {
+            font-size: 0.9375rem;
+            color: #1a1a1a;
+            font-weight: 500;
+        }
+
+        .logout-btn {
+            display: block;
+            width: 100%;
+            padding: 0.7rem;
+            background: transparent;
+            color: #e04040;
+            border: 1px solid #f5c6c6;
+            border-radius: 10px;
+            font-size: 0.9375rem;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 500;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background 0.2s, border-color 0.2s;
+            margin-top: 0.5rem;
+        }
+
+        .logout-btn:hover {
+            background: #fff5f5;
+            border-color: #e04040;
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <div class="avatar">👤</div>
+
+    <p class="greeting">Halo,</p>
+    <p class="username" th:text="${user.username}">username</p>
+
+    <p class="section-label">Informasi Profil</p>
+
+    <div class="info-row">
+        <div class="info-icon">📛</div>
+        <div>
+            <p class="info-label">Nama</p>
+            <p class="info-value" th:text="${profile.nama}">—</p>
+        </div>
+    </div>
+
+    <div class="info-row">
+        <div class="info-icon">📍</div>
+        <div>
+            <p class="info-label">Alamat</p>
+            <p class="info-value" th:text="${profile.alamat}">—</p>
+        </div>
+    </div>
+
+    <hr class="divider">
+
+    <a th:href="@{/logout}" class="logout-btn">Keluar dari akun</a>
+</div>
+</body>
+</html>
